@@ -1,0 +1,61 @@
+name: Docs update
+description: Request a change to a page on docs.altvisewp.com. A maintainer adds the docs-needed label to open a pull request automatically.
+title: "Docs: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in every field below. When a maintainer adds the `docs-needed` label, a workflow applies the change and opens a pull request for review.
+
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product
+      options:
+        - Footnotes Made Easy
+        - Footnotes Made Easy Pro
+        - Account & Billing
+        - Bulk Variations for WooCommerce
+        - Page Categorizer
+        - Debug Log Inspector
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: |
+        The page slug, as it appears in the docs URL. Examples: `faq`, `changelog`, `settings/display`, `pro-library`. Leave the `pro-` prefix off if you like; it is added for Pro pages. Use `index` for the product overview page.
+      placeholder: faq
+    validations:
+      required: true
+
+  - type: dropdown
+    id: action
+    attributes:
+      label: Change type
+      options:
+        - Append to the end of the page
+        - Add a changelog entry (newest first)
+        - Replace the whole page
+        - Create a new page
+    validations:
+      required: true
+
+  - type: textarea
+    id: content
+    attributes:
+      label: Content
+      description: |
+        Markdown to add. For a changelog entry, start with the version heading, e.g. `## 3.2.1 — 2026-12-02`. For a full replacement or new page, start with the `# Page title` heading.
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes for the reviewer
+      description: Optional context, such as the related plugin issue or release.
+    validations:
+      required: false

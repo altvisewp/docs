@@ -55,12 +55,14 @@ jobs:
         uses: actions/github-script@v7
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+          SYNC_SUMMARY: ${{ steps.sync.outputs.summary }}
         with:
           github-token: ${{ secrets.DOCS_REPO_PAT }}
           script: |
             const issueNumber = Number(process.env.ISSUE_NUMBER);
-            const prUrl = '${{ steps.pr.outputs.pull-request-url }}';
-            const summary = `${{ steps.sync.outputs.summary }}`;
+            const prUrl = process.env.PR_URL;
+            const summary = process.env.SYNC_SUMMARY;
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
